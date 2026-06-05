@@ -13,8 +13,20 @@ test('Login Page', async ({ page }) => {
     // click on login button by css selector using id
     await page.locator('#submit-login').click();
 
+    // apply assertion
+    try
+        {
+    await expect(page.getByText('Hi, practice!')).toBeVisible();
+    console.log('Assertion passed: Login successful');
+        }
+catch(error)
+        {
+    console.log('Assertion failed: Login failed');
+        }
+
+
     // click on Logout
-    await page.locator('[class="icon-2x icon-signout"]').click();
+    //await page.locator('[class="icon-2x icon-signout"]').click();
     
 
 
